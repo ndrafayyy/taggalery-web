@@ -1,0 +1,27 @@
+@import "tailwindcss";
+@tailwind utilities;
+
+
+@import "slick-carousel/slick/slick.css";
+@import "slick-carousel/slick/slick-theme.css";
+
+.swiper-button-prev,
+.swiper-button-next {
+  color: rgb(182, 158, 158) !important; 
+}
+
+
+.highlight-bg::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;       /* tarik ke atas */
+  bottom: -0.2rem;    /* opsional: tarik sedikit ke bawah */
+  left: -1.6rem;        /* tarik ke kiri */
+  width: calc(100% + 2rem);  /* tambah lebar ke kanan (1rem kiri + 1rem kanan) */
+  background-color: #7f1d1d; /* red-900 */
+  z-index: -1;
+  
+}
+
+
+
