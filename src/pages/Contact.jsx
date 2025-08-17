@@ -1,62 +1,205 @@
-import React from 'react'
+import React, { useState } from 'react';
 
 const Contact = () => {
+  const [openIndex, setOpenIndex] = useState(null);
+
+  const faqs = [
+    {
+      question: "Pertanyaan 1",
+      answer: "Jawaban ",
+    },
+    {
+      question: "Pertanyaan 2",
+      answer: "Jawaban ",
+    },
+    {
+      question: "Pertanyaan 3",
+      answer: "Jawaban",
+    },
+  ];
+
+  const toggleFAQ = (index) => {
+    setOpenIndex(openIndex === index ? null : index);
+  };
+
   return (
-    <div className='w-full max-w-[1440px] h-[643px] mx-auto bg-gradient-to-br from-[#4B0000] to-[#B30000] text-white '>
-      <div className='flex'>
-        {/* section kiri */}
-        <div className='kiri mx-35 pt-28 '>
-          <a href='#'>
-                <i className='ri-whatsapp-line ri-2x'></i>
-            </a>
-          <h1>Live chat with us</h1>
-          <div className='p-4 w-50 -mx-4'>
-            <p className='bg-red-300 text-white  py-1 px-2 text-center rounded-full  text-xs'>Chat now</p>
+    <div>
+      <div>
+        {/* Section 1 FAQ */}
+        <div 
+          className="w-full h-screen text-white bg-cover bg-center"
+          style={{ backgroundImage: "url('/assets/bg-page/bg-5-home.png')" }}
+        >
+          <div className="w-full max-w-[1200px] h-full mx-auto flex items-center justify-center px-4">
+            <div className='my-auto'>
+            <h1 className='text-[48px] font-bold mb-4'>Frequently Asked Questions</h1>
+            <div className="flex flex-col gap-10 w-full  mx-auto">
+              {faqs.map((faq, index) => (
+                <div key={index}>
+                  {/* Pertanyaan */}
+                  <div
+                    className="bg-[#FF0000] rounded-md px-6 py-2 font-semibold text-lg cursor-pointer hover:bg-red-700 transition-colors"
+                    onClick={() => toggleFAQ(index)}
+                  >
+                    {faq.question}
+                  </div>
+
+                  {/* Jawaban */}
+                  {openIndex === index && (
+                    <div className="bg-[#C94B4B] rounded-md px-6 py-5 font-medium text-base mt-0">
+                      {faq.answer}
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+            </div>
           </div>
-          <a href='#'>
-                <i className='ri-mail-line ri-2x'></i>
-            </a>
-          <h1>Live chat with us</h1>
-          <div className='p-4 w-50 -mx-4'>
-            <p className='bg-red-300 text-white py-1 px-2 text-center rounded-full  text-xs'>Send us an email</p>
-          </div>
-          <h1>Follow us on:</h1>
-              <div className='flex items-center gap-2'>
-                  <a href='#'>
-                        <i className='ri-instagram-line ri-2x'></i>
-                  </a>
-                  <p>@taggallery</p>
-              </div>
-              <div className='flex items-center gap-2'>
-                  <a href='#'>
-                        <i className='ri-youtube-line ri-2x'></i>
-                  </a>
-                  <p>@taggallery</p>
-              </div>
-              <div className='flex items-center gap-2'>
-                  <a href='#'>
-                        <i className='ri-tiktok-line ri-2x'></i>
-                  </a>
-                  <p>@taggallery</p>
-              </div>
         </div>
-        {/* section kanan */}
-        <div className=''>
-          <div className='text-white relative '>
-            <img src='/assets/foto-ContactPage/foto-bgC.png'className='pt-30 w-[1592px] h-[530px] brightness-30'alt='foto bg'></img>
-            <div className='absolute top-1/4 left-8 text-white pt-26'>
-              <h1 className='text-5xl font-semibold pb-6'>Get in touch</h1>
-              <div className='bg-white h-0.5 w-112 ml-0.5'></div>
-              <p className='text-2xl pt-8'>
-                Jangan sungkan untuk menghubungi kami kapan saja.<br /> Anda bisa berkonsultasi gratis dengan tim ahli kami yang siap<br /> membantu anda
+        {/* End Section 1 FAQ */}
+      </div>
+       
+      <div
+        style={{
+          backgroundImage: "url('/assets/foto-ContactPage/bg-page.png')",
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat',
+        }}
+        className="relative max-w-[1440px] mx-auto text-white p-10 min-h-screen pt-18 overflow-hidden"
+      >
+        {/* Elemen dekoratif kanan atas */}
+        <div className="absolute -top-10 -right-17 z-0 w-[300px] h-[480px] pointer-events-none">
+          <img
+            src="/assets/foto-ContactPage/bg-kanan-atas.png"
+            alt="Dekoratif kanan atas"
+            className="w-full h-full object-contain"
+          />
+        </div>
+
+        {/* Elemen dekoratif kiri bawah */}
+        <div className="absolute -bottom-14 -left-12 z-0 w-[300px] h-[480px] pointer-events-none">
+          <img
+            src="/assets/foto-ContactPage/bg-kiri-bawah.png"
+            alt="Dekoratif kiri bawah"
+            className="w-full h-full object-contain"
+          />
+        </div>
+        
+        {/* Section 2 Konten utama */}
+        <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 ">
+          {/* Section Kiri: Formulir Kontak */}
+          <div className='col-span-1 p-4 w-100'>
+            <h1 className='text-lg font-semibold mb-6'>Nama Lengkap</h1>
+            <form className='space-y-4'>
+              <div>
+                <input 
+                  type='text' 
+                  placeholder='Nama lengkap kamu?' 
+                  className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white' 
+                />
+              </div>
+              <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
+                <div>
+                  <h1 className='text-lg font-semibold mb-2'>Alamat Email</h1>
+                  <input 
+                    type='email' 
+                    placeholder='Alamat email aktif' 
+                    className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white' 
+                  />
+                </div>
+                <div>
+                  <h1 className='text-lg font-semibold mb-2'>No. Telp.</h1>
+                  <input 
+                    type='tel' 
+                    placeholder='Nomor telepon aktif' 
+                    className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white' 
+                  />
+                  <p className='text-xs mt-1'>*terhubung dengan whatsapp</p>
+                </div>
+              </div>
+              <div>
+                <h1 className='text-lg font-semibold mb-2'>Pesan</h1>
+                <textarea 
+                  rows='4' 
+                  placeholder='Tuliskan pesan kamu disini....' 
+                  className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white'>
+                </textarea>
+              </div>
+              <button 
+                type='submit' 
+                className='bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-6 rounded-lg mt-4'>
+                Submit
+              </button>
+            </form>
+          </div>
+
+          {/* Section Tengah: Live Chat dan Social Media */}
+          <div className='flex flex-col space-y-3.5 pt-5 mx-18'>
+            {/* Live chat with us */}
+            <div className='flex flex-col'>
+              <i className='ri-whatsapp-line text-4xl'></i>
+              <h2 className='text-lg font-semibold'>Live chat with us</h2>
+              <a 
+                href='#' 
+                className='bg-[#4B0000] text-white py-1 p-3 px-19 rounded-full text-base font-medium mt-4 w-fit'>
+                Chat now
+              </a>
+            </div>
+            
+            {/* Send us an email */}
+            <div className='flex flex-col'>
+              <i className='ri-mail-line text-4xl'></i>
+              <h2 className='text-lg font-semibold'>Send us an email</h2>
+              <a 
+                href='#' 
+                className='bg-[#4B0000] text-white py-1 px-19 rounded-full text-base font-medium mt-4 w-fit'>
+                Chat now
+              </a>
+            </div>
+            
+            {/* Follow us on */}
+            <div className='flex flex-col'>
+              <h2 className='text-2xl font-semibold'>Follow us on :</h2>
+              <div className='space-y-4'>
+                <div className='flex items-center gap-4'>
+                  <i className='ri-instagram-line text-3xl'></i>
+                  <p className='text-lg'>@taggalleryagency</p>
+                </div>
+                <div className='flex items-center gap-4'>
+                  <i className='ri-youtube-line text-3xl'></i>
+                  <p className='text-lg'>@taggallery5513</p>
+                </div>
+                <div className='flex items-center gap-4'>
+                  <i className='ri-tiktok-line text-3xl'></i>
+                  <p className='text-lg'>@taggallery</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Section Kanan: Get in touch */}
+          <div className='col-span-1 p-0 flex overflow-hidden items-center w-full z-11'>
+            <img 
+              src='/assets/foto-ContactPage/foto-bgC.png' 
+              className='absolute w-120 h-105 object-cover rounded-lg -mr-12 ' 
+              alt='background' 
+              style={{ right: 0 }}
+            />
+            <div className='relative z-10 text-left ml-6'>
+              <h1 className='text-4xl font-bold'>Get in touch</h1>
+              <p className='text-lg mt-4'>
+                Jangan sungkan untuk <br />menghubungi kami kapan saja.<br />
+                Anda bisa berkonsultasi gratis<br />
+                dengan tim ahli kami yang siap<br />
+                membantu anda
               </p>
             </div>
           </div>
         </div>
-        {/* section kanan */}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default Contact
+export default Contact;
