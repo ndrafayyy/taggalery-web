@@ -5,10 +5,10 @@ import { Link, NavLink } from 'react-router-dom'
 
 const Navbar = () => {
   return (
-    <div className='w-full fixed top-0 left-0 z-50 bg-transparent py-2'>
+    <div className='w-full fixed top-0 left-0 z-50 bg-[rgba(144,0,22,0.8)] py-2 shadow-md justify-between'>
         <div className='flex  items-center'>
             {/* logo section */}
-            <div className='ml-8'>
+            <div className='-ml-8'>
                 <Link to={'/'}>
                    <img src="/assets/logoTaggallery.png" alt='Logo Perusahaan' className='absolute w-[75px] h-[50px] top-0 left-[59px] object-cover'/>
                 </Link>
