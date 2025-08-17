@@ -1,0 +1,199 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, Link } from 'react-router-dom';
+import axios from 'axios';
+import { Toaster, toast } from 'react-hot-toast';
+
+function formatDate(dateString) {
+  const options = { year: 'numeric', month: 'long', day: 'numeric' };
+  return new Date(dateString).toLocaleDateString(undefined, options);
+}
+
+function BlogDetail() {
+  const { slug } = useParams();
+  const [blog, setBlog] = useState(null);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBlog = async () => {
+      try {
+        const { data } = await axios.get(`http://localhost:5000/api/blogs/slug/${slug}`);
+        setBlog(data);
+      } catch (error) {
+        console.error('Error fetching blog:', error);
+        toast.error('Could not load the blog post.');
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlog();
+  }, [slug]);
+
+  const renderContent = (content) => {
+    try {
+      const parsedContent = typeof content === 'string' ? JSON.parse(content) : content;
+      if (!parsedContent || !parsedContent.blocks) {
+        return <p>Content is not available.</p>;
+      }
+
+      return parsedContent.blocks.map((block, index) => {
+        switch (block.type) {
+          case 'header': {
+            const HeaderTag = `h${block.data.level}`;
+            return (
+              <HeaderTag
+                key={index}
+                dangerouslySetInnerHTML={{ __html: block.data.text }}
+              />
+            );
+          }
+
+          case 'paragraph':
+            return (
+              <p
+                key={index}
+                dangerouslySetInnerHTML={{ __html: block.data.text }}
+              />
+            );
+
+          case 'list': {
+            const style = block.data.style;
+
+            // Checklists
+            if (style === 'checklist') {
+              return (
+                <div key={index} className="my-4">
+                  {block.data.items.map((item, i) => (
+                    <div key={i} className="flex items-start mb-2">
+                      <input
+                        type="checkbox"
+                        checked={item.meta.checked}
+                        readOnly
+                        className="h-5 w-5 mt-1 mr-3 rounded border-gray-300 text-indigo-600 focus:ring-indigo-500"
+                      />
+                      <span
+                        className={
+                          item.meta.checked
+                            ? 'line-through text-gray-500'
+                            : 'text-gray-800'
+                        }
+                      >
+                        {item.content}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              );
+            }
+
+            // Ordered or Unordered Lists
+            const listItems = block.data.items.map((item, i) => (
+              <li key={i} dangerouslySetInnerHTML={{ __html: item.content }} />
+            ));
+
+            if (style === 'ordered') {
+              const typeMap = {
+                'lower-roman': 'i',
+                'upper-roman': 'I',
+                'lower-alpha': 'a',
+                'upper-alpha': 'A',
+              };
+              const listType = typeMap[block.data.meta.counterType] || '1';
+
+              return (
+                <ol
+                  key={index}
+                  type={listType}
+                  style={{ listStyleType: block.data.meta.counterType }}
+                  start={block.data.meta.start}
+                >
+                  {listItems}
+                </ol>
+              );
+            } else {
+              return <ul key={index}>{listItems}</ul>;
+            }
+          }
+
+          case 'quote':
+            return (
+              <blockquote key={index}>
+                <p
+                  dangerouslySetInnerHTML={{ __html: block.data.text }}
+                />
+                <cite>{block.data.caption}</cite>
+              </blockquote>
+            );
+
+          case 'image':
+            return (
+              <figure key={index}>
+                <img
+                  src={block.data.file.url}
+                  alt={block.data.caption}
+                  className="rounded-lg shadow-md"
+                />
+                <figcaption className="text-center">{block.data.caption}</figcaption>
+              </figure>
+            );
+
+          default:
+            return null;
+        }
+      });
+    } catch (e) {
+      console.error('Failed to render content', e);
+      return <p>Error rendering content.</p>;
+    }
+  };
+
+  if (loading) return <div className="text-center p-10">Loading...</div>;
+  if (!blog) return <div className="text-center p-10">Blog post not found.</div>;
+
+  return (
+    <div className="bg-gray-50 min-h-screen">
+      <Toaster position="top-center" />
+
+      {/* --- Header --- */}
+      <header className="border-b bg-white">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+          <Link to="/" className="text-gray-600 hover:text-gray-900">
+            &larr; Back to Home
+          </Link>
+          <Link
+            to={`/edit/${blog._id}`}
+            className="bg-gray-200 text-gray-800 text-sm rounded-full px-4 py-1.5 hover:bg-gray-300 transition-colors"
+          >
+            Edit Post
+          </Link>
+        </div>
+      </header>
+
+      {/* --- Main Content --- */}
+      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        {blog.bannerImage && (
+          <div className="mb-8">
+            <img
+              src={`http://localhost:5000${blog.bannerImage}`}
+              alt={blog.title}
+              className="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-lg"
+            />
+          </div>
+        )}
+
+        <h1 className="text-4xl md:text-5xl font-bold font-serif text-gray-900 mb-4 break-words">
+          {blog.title}
+        </h1>
+
+        <div className="flex justify-between items-center mb-8 border-b pb-4">
+          <p className="text-sm text-gray-500">
+            Last updated on {formatDate(blog.updatedAt || blog.createdAt)}
+          </p>
+        </div>
+
+        <div className="prose prose-lg max-w-none">{renderContent(blog.content)}</div>
+      </main>
+    </div>
+  );
+}
+
+export default BlogDetail;

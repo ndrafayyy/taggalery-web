@@ -7,6 +7,10 @@ import Gallery from "./pages/Gallery"
 import Articles from "./pages/Articles"
 import Contact from "./pages/Contact"
 import Navbar from "./components/Navbar"
+import AdminDashboard from './admin/pages/AdminDashboard';
+import CreatePost from './admin/pages/CreatePost';
+import EditPost from './admin/pages/EditPost';
+import BlogDetail from './admin/pages/BlogDetail';
 function App() {
   
 
@@ -20,6 +24,10 @@ function App() {
         <Route path='/gallery' element={<Gallery/>}></Route>
         <Route path='/articles' element={<Articles/>}></Route>
         <Route path='/contact' element={<Contact/>}></Route>
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/blog/:slug" element={<BlogDetail />} />
+        <Route path="/create" element={<CreatePost />} />
+        <Route path="/edit/:id" element={<EditPost />} />
       </Routes>
     </BrowserRouter>
   )
