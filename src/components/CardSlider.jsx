@@ -4,75 +4,75 @@ import { ChevronLeftIcon, ChevronRightIcon } from '@heroicons/react/24/solid';
 const cards = [
   {
     title: 'Sosial Media Management',
-    img: '/assets/photoshop.png',
+    img: '/assets/foto-ServicePage/foto-social.png',
     alt: 'Sosial Media Management',
     features: ['Social Media Strategy & Planning', 'Scheduling & Publishing', 'Social Media Ads Management'],
   },
   {
     title: 'Commercial Photography',
-    img: '/images/photography.jpg',
+    img: '/assets/foto-ServicePage/foto-commercial.png',
     alt: 'Commercial Photography',
     features: ['Product Photography', 'Corporate Headshot', 'Fashion & Lifestyle Shoot'],
   },
   {
     title: 'Company Profile',
-    img: '/images/company.jpg',
+    img: '/assets/foto-ServicePage/foto-company.png',
     alt: 'Company Profile',
-    features: ['Profile Video', 'Brochure Design', 'Branding'],
+    features: ['Desain Company Profile', 'Penulisan Konten Profil ', 'Branding'],
   },
   {
     title: 'Google Maps Management',
-    img: '/images/maps.jpg',
+    img: '/assets/foto-ServicePage/foto-google.png',
     alt: 'Google Maps Management',
-    features: ['Verification', 'Listing Optimization', 'Review Management'],
+    features: ['Add Review Bintang 5', 'Add Section Q&A', 'Post Promo & Konten'],
   },
   {
     title: 'Video Production',
-    img: '/images/video.jpg',
+    img: '/assets/foto-ServicePage/foto-video.png',
     alt: 'Video Production',
-    features: ['Corporate Video', 'Advertisement', 'Event Highlights'],
+    features: ['Video Company Profile', 'Video Branding', 'Video Konten Sosmed'],
   },
   {
     title: 'Selebgram Management',
-    img: '/images/selebgram.jpg',
+    img: '/assets/foto-ServicePage/foto-selebgram.png',
     alt: 'Selebgram Management',
-    features: ['Campaign Strategy', 'Talent Booking', 'Performance Report'],
+    features: ['Paid Promote', 'Talent Photo/Video', 'Affiliator Program'],
   },
   {
-    title: 'Sosial Media Management',
-    img: '/images/sosmed.jpg',
-    alt: 'Sosial Media Management',
-    features: ['Social Media Strategy & Planning', 'Scheduling & Publishing', 'Social Media Ads Management'],
+    title: 'Marketplace Management',
+    img: '/assets/foto-ServicePage/foto-marketplace.png',
+    alt: 'Marketplace Management',
+    features: ['Katalog Product', 'Admin Marketplace', 'Admin Live Shopping'],
   },
   {
-    title: 'Commercial Photography',
-    img: '/images/photography.jpg',
+    title: 'Drone Footage',
+    img: '/assets/foto-ServicePage/foto-drone.png',
     alt: 'Commercial Photography',
-    features: ['Product Photography', 'Corporate Headshot', 'Fashion & Lifestyle Shoot'],
+    features: ['Photo & Video', 'Dokumentasi', 'Cinematic Drone Shot'],
   },
   {
-    title: 'Company Profile',
-    img: '/images/company.jpg',
-    alt: 'Company Profile',
-    features: ['Profile Video', 'Brochure Design', 'Branding'],
+    title: 'Branding Strategy',
+    img: '/assets/foto-ServicePage/foto-branding.png',
+    alt: 'Branding Strategy',
+    features: ['Brand Research', 'Content Strategy', 'Rebranding'],
   },
   {
-    title: 'Google Maps Management',
-    img: '/images/maps.jpg',
-    alt: 'Google Maps Management',
-    features: ['Verification', 'Listing Optimization', 'Review Management'],
+    title: 'Website Production',
+    img: '/assets/foto-ServicePage/foto-website.png',
+    alt: 'Website Production',
+    features: ['Company Profile Website', 'E-Commerce Website', 'SEO Optimization'],
   },
   {
-    title: 'Video Production',
-    img: '/images/video.jpg',
-    alt: 'Video Production',
-    features: ['Corporate Video', 'Advertisement', 'Event Highlights'],
+    title: 'Graphic Design',
+    img: '/assets/foto-ServicePage/foto-graphic.png',
+    alt: 'Graphic Design',
+    features: ['Logo & Brand Identity', 'Media Content Design', 'Packaging Design'],
   },
   {
-    title: 'Selebgram Management',
-    img: '/images/selebgram.jpg',
-    alt: 'Selebgram Management',
-    features: ['Campaign Strategy', 'Talent Booking', 'Performance Report'],
+    title: 'Free Human Resources Training',
+    img: '/assets/foto-ServicePage/foto-free.png',
+    alt: 'Free Human Resources Training',
+    features: ['Training Digital Marketing', 'Training Content Creator', 'Training Mental Health'],
   },
 ];
 
@@ -90,12 +90,12 @@ const CardSlider = () => {
 
   return (
     <div className="w-full flex flex-col items-center mt-10 ">
-      <div className="relative w-[700px] ">
+      <div className="relative w-[750px] ">
         <div className="grid grid-cols-2 grid-rows-3 gap-6 ">
           {pages[page].map((card, idx) => (
             <div
               key={idx}
-              className="bg-transparent border border-white/30 rounded-lg overflow-hidden shadow-lg h-[200px] relative transition-transform duration-300 hover:scale-105 hover:shadow-xl p-2"
+              className="bg-transparent border border-white/30 rounded-lg overflow-hidden shadow-lg h-[250px] relative transition-transform duration-300 hover:scale-105 hover:shadow-xl p-2"
             >
               <div className="relative w-full h-full rounded-lg overflow-hidden">
                 <img
@@ -109,7 +109,7 @@ const CardSlider = () => {
                 />
                 
                 {/* Overlay teks berada di atas gambar, hanya di bagian bawah */}
-                <div className="absolute bottom-0 left-0 w-full h-21 bg-black/40 py-0 z-10">
+                <div className="absolute bottom-0 left-0 w-full h-21 bg-red-900/50 py-0 z-10">
                   <span className="text-white font-semibold text-lg ml-2">{card.title}</span>
                   {/* Bagian checklist baru */}
                   <ul className="mt-0.5 space-y-1 ml-2">

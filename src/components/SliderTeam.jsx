@@ -2,19 +2,19 @@ import React from 'react';
 
 // Data tim lengkap berdasarkan gambar, digabungkan menjadi satu array.
 const teamData = [
-  { name: 'Triwanda Tirta Aditya', role: 'Founder & CEO', image: '/assets/AA-01.jpg' },
-  { name: 'Gitta', role: 'Project Manager', image: '/images/gitta.jpg' },
-  { name: 'Rizky', role: 'Videographer', image: '/images/rizky.jpg' },
-  { name: 'Ghana', role: 'Sosmed Spesialist', image: '/images/ghana.jpg' },
-  { name: 'Jimmy', role: 'Photographer', image: '/images/jimmy.jpg' },
-  { name: 'Afiz', role: 'Videographer', image: '/images/afiz.jpg' },
-  { name: 'Dwiki', role: 'Sosmed Spesialist', image: '/images/dwiki.jpg' },
-  { name: 'Dyah', role: 'Finance Officer', image: '/images/dyah.jpg' },
-  { name: 'Irfan', role: 'Videographer', image: '/images/irfan.jpg' },
-  { name: 'Sony', role: 'Graphic Designer', image: '/images/sony.jpg' },
-  { name: 'Sstu', role: 'Editor', image: '/images/sstu.jpg' },
-  { name: 'Santika', role: 'Copywriter', image: '/images/santika.jpg' },
-  { name: 'Dimas', role: 'Photographer', image: '/images/dimas.jpg' },
+  { name: 'TRIAWANDA TIRTA ADITYA', role: 'FOUNDER & CEO', image: '/assets/foto-ProfilPage/foto-tim/tim-1.png' },
+  { name: 'GITTA', role: 'PROJECT MANAGER', image: '/assets/foto-ProfilPage/foto-tim/tim-2.png' },
+  { name: 'RIZKY', role: 'VIDEOGRAPHER', image: '/assets/foto-ProfilPage/foto-tim/tim-3.png' },
+  { name: 'GHANA', role: 'SOSMED SPESIALIST', image: '/assets/foto-ProfilPage/foto-tim/tim-4.png' },
+  { name: 'JIMMY', role: 'PHOTOGRAPHER', image: '/assets/foto-ProfilPage/foto-tim/tim-5.png' },
+  { name: 'AFIZ', role: 'VIDEOGRAPHER', image: '/assets/foto-ProfilPage/foto-tim/tim-6.png' },
+  { name: 'DWIKI', role: 'SOSMED SPESIALIST', image: '/assets/foto-ProfilPage/foto-tim/tim-7.png' },
+  { name: 'DYAH', role: 'FINANCE OFFICER', image: '/assets/foto-ProfilPage/foto-tim/tim-8.png' },
+  { name: 'IRFAN', role: 'VIDEOGRAPHER', image: '/assets/foto-ProfilPage/foto-tim/tim-9.png' },
+  { name: 'SONY', role: 'GRAPHIC DESIGNER', image: '/assets/foto-ProfilPage/foto-tim/tim-10.png' },
+  { name: 'ESTU', role: 'EDITOR', image: '/assets/foto-ProfilPage/foto-tim/tim-13.png' },
+  { name: 'SANTIKA', role: 'COPYWRITER', image: '/assets/foto-ProfilPage/foto-tim/tim-11.png' },
+  { name: 'DIMAS', role: 'PHOTOGRAPHER', image: '/assets/foto-ProfilPage/foto-tim/tim-12.png' },
 ];
 
 const TeamSection = () => {
@@ -28,8 +28,8 @@ const TeamSection = () => {
       <div className="flex flex-col items-center">
         
         {/* KARTU CEO DI TENGAH ATAS */}
-        <div className="w-48.5 h-64 mb-4 p-6 bg-[#650000] rounded-lg text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl">
-          <div className="w-32 h-32 mx-auto rounded-full overflow-hidden mb-4 border-4 border-white">
+        <div className="w-46.5 h-62 mb-4 pt-3 bg-[#650000] rounded-lg text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl">
+          <div className="w-36 h-36 mx-auto rounded-full overflow-hidden mb-3 ">
             <img src={ceo.image} alt={ceo.name} className="w-full h-full object-cover" />
           </div>
           <h3 className="text-base font-bold">{ceo.name}</h3>
@@ -39,8 +39,8 @@ const TeamSection = () => {
         {/* GRID UNTUK SEMUA ANGGOTA TIM LAINNYA */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4 max-w-4xl">
           {members.map((member, index) => (
-            <div key={index} className="bg-[#650000] p-6 rounded-lg text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl flex flex-col items-center justify-center h-65">
-              <div className="w-32 h-32 mx-auto rounded-full overflow-hidden mb-4 border-4 border-white">
+            <div key={index} className="bg-[#650000] p-6 rounded-lg text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl flex flex-col items-center justify-center mb-4 pt-3 w-46.5 h-62">
+              <div className="w-36 h-36 mx-auto rounded-full overflow-hidden mb-4 ">
                 <img src={member.image} alt={member.name} className="w-full h-full object-cover" />
               </div>
               <h3 className="text-lg font-bold">{member.name}</h3>

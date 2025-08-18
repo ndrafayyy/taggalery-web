@@ -79,13 +79,13 @@ const Home = () => {
                 </h1>
                 
                 <p className='text-lg md:text-xl mt-6'>
-                    Mulai, ulang, atau kembangkan ide Anda <br />— kami di sini untuk membantu. Dapatkan konsultasi profesional tanpa batas dan tanpa biaya, kapan pun Anda butuh.
+                    Mulai, ulang, atau kembangkan ide Anda <br />— kami di sini untuk membantu.<br/>Dapatkan konsultasi profesional tanpa<br />batas dan tanpa biaya, kapan pun Anda butuh.
                 </p>
                 
                 <div className='mt-8'>
                     <a 
                         href="#" 
-                        className='inline-block bg-[#D31313] hover:bg-[#980505] text-white font-semibold px-4 p-1 text-base rounded-2xl w-fit transition duration-300 ease-in-out'
+                        className='inline-block bg-[#D31313] hover:bg-[#980505] text-white  px-6 p-1 text-base rounded-2xl w-fit transition duration-300 ease-in-out'
                     >
                         Get Started
                     </a>
@@ -122,9 +122,9 @@ const Home = () => {
           </p>
           <a
             href="#"
-            className="bg-[#B30000] text-white font-semibold py-3 px-6 rounded-full inline-block transition duration-300 hover:bg-[#8B0000] w-fit"
+            className="button1 text-base bg-[#D31313] hover:bg-[#980505] px-8 p-1 rounded-2xl  w-fit"
           >
-            Lihat Selengkapnya
+            See more
           </a>
         </div>
 
@@ -183,16 +183,30 @@ const Home = () => {
       </div>
     </div>
     {/* artikel */}
-        {/* section 4 */}
-        <div className='w-full max-w-[1440px] h-[843px] mx-auto bg-gradient-to-br from-[#4B0000] to-[#B30000] text-white text-center flex flex-col items-center'>
-            <div>
-                <h1 className='mt-40 text-2xl font-bold'>
-                    BRANDS GROW WITH TAGGALLERY – YOUR PARTNER IN CREATIVE DIGITAL SOLUTIONS
-                </h1>
-                < LogoSlider />
-            </div>
-        </div>
-        {/* sesction 4 */}
+{/* section 4 */}
+<div className='relative w-full max-w-[1440px] mx-auto bg-[#8a0000] text-white flex flex-col justify-center p-8 md:p-0'>
+  {/* Background Dekoratif */}
+  <div className='overflow-hidden absolute top-0 right-0 w-full h-full z-[1]'>
+    <img
+      src="/assets/foto-ServicePage/bg-kanan-atas.png"
+      alt="Elemen dekoratif kanan"
+      className="absolute -top-1 -right-2 w-[300px] h-[480px] pointer-events-none"
+    />
+  </div>
+
+  {/* Konten */}
+  <div></div>
+  <div className='h-150 relative bg-[rgba(94,1,0,1)] p-10 rounded-t-[130px] flex flex-col items-center z-[2] mt-26'>
+    <h1 className='-mt-20 text-2xl font-bold text-center'>
+      BRANDS GROW WITH TAGGALLERY – YOUR PARTNER IN CREATIVE DIGITAL SOLUTIONS
+    </h1>
+    <div className='mt-6 w-full'>
+      <LogoSlider />
+    </div>
+  </div>
+</div>
+{/* section 4 */}
+
         <div
             className="w-full h-screen text-white bg-cover bg-center"
             style={{ backgroundImage: "url('/assets/bg-page/bg-5-home.png')" }}
@@ -220,7 +234,7 @@ const Home = () => {
                 </p>
                 
                 {/* Tombol Aksi */}
-                <button className="bg-[#FF0000] hover:bg-red-700 transition-colors duration-300 text-white font-semibold  px-4 p-1 text-base rounded-2xl mt-8">
+                <button className="bg-[#FF0000] hover:bg-red-700 transition-colors duration-300 text-white  px-12 p-1 text-base rounded-2xl mt-8">
                     Ask Now
                 </button>
 

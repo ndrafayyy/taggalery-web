@@ -67,12 +67,12 @@ const Profile = () => {
   // --- Daftar gambar untuk section 2 ---
   // Ganti URL ini dengan path gambar-gambarmu
   const whoWeAreImages = [
-    'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?auto=format&fit=crop&q=80&w=2070', // Tim sedang berdiskusi
-    'https://images.unsplash.com/photo-1554224155-1696413565d3?auto=format&fit=crop&q=80&w=2070', // Handshake
-    'assets/foto-ProfilPage/foto-2-profile.jpg', // Clapperboard film
-    'https://images.unsplash.com/photo-1558655146-364adaf1fcc9?auto=format&fit=crop&q=80&w=1964', // Tangan di tablet
-    'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&q=80&w=1964', // Tim di depan kamera
-    'assets/foto-ProfilPage/foto-2-profile.jpg'  // Tim di depan laptop
+    'assets/foto-ProfilPage/kolase-1.png', // Tim sedang berdiskusi
+    'assets/foto-ProfilPage/kolase-2.png', // Handshake
+    'assets/foto-ProfilPage/kolase-3.png', // Clapperboard film
+    'assets/foto-ProfilPage/kolase-4.png', // Tangan di tablet
+    'assets/foto-ProfilPage/kolase-5.png', // Tim di depan kamera
+    'assets/foto-ProfilPage/kolase-6.png'  // Tim di depan laptop
   ];
 
   // Komponen kecil untuk kotak gambar agar kode tidak berulang
@@ -106,7 +106,7 @@ const Profile = () => {
         </div>
         <div className="absolute inset-0 flex flex-col justify-center items-center text-center text-white top-42">
           <h2 className="text-3xl sm:text-5xl font-bold mb-4">About Us</h2>
-          <p className="text-lg sm:text-xl font-light">Introction to Best Digital Agency</p>
+          <p className="text-lg sm:text-xl font-light">Introduction to Best Digital Agency</p>
           <div className="w-48 sm:w-96 h-0.5 bg-white mt-6 sm:mt-8"></div>
         </div>
       </div>
@@ -135,10 +135,10 @@ const Profile = () => {
             <h2 className="text-5xl font-bold tracking-tight sm:text-5xl">
               Who We Are?
             </h2>
-            <p className="mt-6 text-[24px]  leading-tight">
+            <p className="mt-6 text-[22px]  leading-tight">
               Tanggallery adalah Creative< br />Digital Agency yang telah< br />hadir sejak 2021 untuk< br />membantu brand berkembang< br />lebih kreatif, strategis, dan< br />berdampak.
             </p>
-            <p className="mt-4 text-[24px] leading-tight">
+            <p className="mt-4 text-[22px] leading-tight">
               Dibangun oleh tim muda yang< br />penuh ide dan energi, kami< br />terdiri dari para videografer,< br />fotografer, desainer, hingga< br />digital marketer yang telah< br />berpengalaman menangani< br />berbagai proyek kreatif dan< br />brand lokal hingga nasional.
             </p>
           </div>
@@ -170,15 +170,15 @@ const Profile = () => {
   {/* Gambar background utama (YANG AKAN MENIMPANYA) */}
   <div className='absolute top-0 left-0 right-0 h-[400px] flex justify-center items-start pt-20 z-[5]'>
     <img
-      src='/assets/foto-ProfilPage/foto-3.png'
-      className='w-full max-w-[1250px] h-full object-cover brightness-80 rounded-[70px]'
+      src='/assets/foto-ProfilPage/bg-tengah.jpg'
+      className='w-full max-w-[1240px] h-full object-cover brightness-80 rounded-[70px]'
       alt='foto bg'
     />
   </div>
 
   {/* Konten Judul dan Slider (INI TIDAK DIUBAH) */}
   <div className='relative z-[10]'> {/* Pastikan z-index ini lebih tinggi dari elemen tambahan */}
-    <h1 className='text-5xl font-bold mb-10 pt-16'>MEET OUR CREATIVE TEAM</h1>
+    <h1 className='text-5xl font-bold -mb-6 pt-30'>MEET OUR CREATIVE TEAM</h1>
     <div className=''>
       {/* ===== INI FOTO TAMBAHANNYA (DI BAWAH foto-3) ===== */}
     {/* Foto ini memiliki z-index di antara background (-z-0 yang setara dengan z-0) dan foto-3 (z-[5]) */}
