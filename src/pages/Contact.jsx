@@ -1,7 +1,17 @@
 import React, { useState } from 'react';
+import emailjs from '@emailjs/browser';
+import { Toaster, toast } from 'react-hot-toast';
 
 const Contact = () => {
   const [openIndex, setOpenIndex] = useState(null);
+
+  const [formData, setFormData] = useState({
+    nama_lengkap: '',
+    alamat_email: '',
+    no_telp: '',
+    pesan: '',
+  })
+  const [isSending, setIsSending] = useState(false);
 
   const faqs = [
     {
@@ -22,8 +32,39 @@ const Contact = () => {
     setOpenIndex(openIndex === index ? null : index);
   };
 
+  // Fungsi handle input
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  //Fungsi submit send email
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setIsSending(true);
+
+    emailjs.send(
+      'service_a9134bz',      // <-- Service ID 
+      'template_q78g9fh',     // <-- Template ID 
+      formData,
+      '2K8Ao7WOBPjHA8AYH'       // <-- Public Key 
+    )
+    .then((result) => {
+        console.log(result.text);
+        toast.success('Pesan berhasil terkirim!');
+        setFormData({ nama_lengkap: '', alamat_email: '', no_telp: '', pesan: '' });
+    }, (error) => {
+        console.log(error.text);
+        toast.error('Gagal mengirim pesan, coba lagi.');
+    })
+    .finally(() => {
+        setIsSending(false);
+    });
+  };
+
   return (
     <div>
+      <Toaster position="top-center" /> {/*Toaster notifikasi */}
       <div>
         {/* Section 1 FAQ */}
         <div 
@@ -91,12 +132,19 @@ const Contact = () => {
           {/* Section Kiri: Formulir Kontak */}
           <div className='col-span-1 p-4 w-100'>
             <h1 className='text-lg font-semibold mb-2'>Nama Lengkap</h1>
-            <form className='space-y-4'>
+
+            {/*Hubungkan fungsi handelSubmit ke form */}
+            <form className='space-y-4' onSubmit={handleSubmit}>
               <div>
                 <input 
                   type='text' 
                   placeholder='Nama lengkap kamu?' 
                   className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white' 
+
+                  name='nama_lengkap'
+                  value={formData.nama_lengkap}
+                  onChange={handleChange}
+                  required
                 />
               </div>
               <div className='grid grid-cols-1 sm:grid-cols-2 gap-4'>
@@ -106,6 +154,11 @@ const Contact = () => {
                     type='email' 
                     placeholder='Alamat email aktif' 
                     className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white' 
+
+                    name='alamat_email'
+                    value={formData.alamat_email}
+                    onChange={handleChange}
+                    required
                   />
                 </div>
                 <div>
@@ -114,6 +167,11 @@ const Contact = () => {
                     type='tel' 
                     placeholder='Nomor telepon aktif' 
                     className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white' 
+
+                    name='no_telp'
+                    value={formData.no_telp}
+                    onChange={handleChange}
+                    required
                   />
                   <p className='text-xs mt-1'>*terhubung dengan whatsapp</p>
                 </div>
@@ -123,13 +181,21 @@ const Contact = () => {
                 <textarea 
                   rows='4' 
                   placeholder='Tuliskan pesan kamu disini....' 
-                  className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white'>
+                  className='w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white'
+                  
+                  name='pesan'
+                  value={formData.pesan}
+                  onChange={handleChange}
+                  required
+                  >
                 </textarea>
               </div>
               <button 
                 type='submit' 
-                className='bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-6 rounded-lg mt-4'>
-                Submit
+                disabled={isSending}
+                className='bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-6 rounded-lg mt-4 disabled:bg-red-400'
+                >
+                  {isSending ? 'Mengirim...' : 'Submit'}
               </button>
             </form>
           </div>
