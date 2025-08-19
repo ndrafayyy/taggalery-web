@@ -42,7 +42,6 @@ function CreatePost() {
               levels: [1, 2, 3],
               defaultLevel: 1,
             },
-            inlineToolbar: true,
           },
           paragraph: {
             class: Paragraph,
@@ -137,7 +136,7 @@ function CreatePost() {
 
       console.log('Blog creation success:', res.data);
       toast.success('Blog published successfully!');
-      navigate('/');
+      navigate('/admin');
     } catch (error) {
       console.error('Publish error:', error.response?.data || error.message);
       toast.error(`Error publishing blog: ${error.response?.data?.message || 'Check server or input'}`);
@@ -151,6 +150,7 @@ function CreatePost() {
   };
 
   return (
+    <div className='pt-10'>
     <div className="bg-white min-h-screen">
       <Toaster position="top-center" />
 
@@ -161,7 +161,7 @@ function CreatePost() {
             <div className="flex items-center gap-4">
               <button
                 onClick={handleSubmit}
-                className="bg-green-600 text-white text-sm rounded-full px-4 py-1.5 hover:bg-green-700 transition-colors"
+                className="bg-[rgba(144,0,22,0.8)] text-white text-sm rounded-full px-4 py-1.5 hover:bg-green-700 transition-colors"
               >
                 Publish
               </button>
@@ -229,6 +229,7 @@ function CreatePost() {
           <div id="editorjs" className="font-serif prose-lg max-w-none" />
         </form>
       </main>
+    </div>
     </div>
   );
 }

@@ -11,6 +11,9 @@ import AdminDashboard from './admin/pages/AdminDashboard';
 import CreatePost from './admin/pages/CreatePost';
 import EditPost from './admin/pages/EditPost';
 import BlogDetail from './admin/pages/BlogDetail';
+import SignInPage from "./admin/pages/SignInPage";
+import SignUpPage from "./admin/pages/SignUpPage";
+import ProtectedRoute from "./components/ProtectedRoute";
 function App() {
   
 
@@ -24,10 +27,15 @@ function App() {
         <Route path='/gallery' element={<Gallery/>}></Route>
         <Route path='/articles' element={<Articles/>}></Route>
         <Route path='/contact' element={<Contact/>}></Route>
-        <Route path="/admin" element={<AdminDashboard />} />
-        <Route path="/blog/:slug" element={<BlogDetail />} />
-        <Route path="/create" element={<CreatePost />} />
-        <Route path="/edit/:id" element={<EditPost />} />
+        <Route path="/sign-in" element={<SignInPage />} />
+        <Route path="/sign-up" element={<SignUpPage />} />
+
+        <Route element={<ProtectedRoute />}>
+          <Route path="/admin" element={<AdminDashboard />} />
+          <Route path="/blog/:slug" element={<BlogDetail />} />
+          <Route path="/create" element={<CreatePost />} />
+          <Route path="/edit/:id" element={<EditPost />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )

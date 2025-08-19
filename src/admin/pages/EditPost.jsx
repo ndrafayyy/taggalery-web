@@ -162,7 +162,7 @@ function EditPost() {
   return (
     <div className="bg-white min-h-screen">
       <Toaster position="top-center" />
-      <header className="sticky top-0 left-0 w-full bg-white bg-opacity-95 backdrop-blur-sm border-b border-gray-200 z-10">
+      <header className="sticky top-0 left-0 w-full bg-white bg-opacity-95 backdrop-blur-sm border-b border-gray-200 z-50">
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex justify-between items-center py-3">
             <button

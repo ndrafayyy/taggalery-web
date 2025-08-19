@@ -42,6 +42,7 @@ function BlogDetail() {
             return (
               <HeaderTag
                 key={index}
+                className={`ce-header ce-header--h${block.data.level}`}
                 dangerouslySetInnerHTML={{ __html: block.data.text }}
               />
             );
@@ -51,6 +52,7 @@ function BlogDetail() {
             return (
               <p
                 key={index}
+                className="ce-paragraph"
                 dangerouslySetInnerHTML={{ __html: block.data.text }}
               />
             );
@@ -105,22 +107,25 @@ function BlogDetail() {
                   type={listType}
                   style={{ listStyleType: block.data.meta.counterType }}
                   start={block.data.meta.start}
+                  className="pl-5 mb-2"
                 >
                   {listItems}
                 </ol>
               );
             } else {
-              return <ul key={index}>{listItems}</ul>;
+              return <ul key={index}className="list-disc pl-5 mb-2">
+                {listItems}</ul>;
             }
           }
 
           case 'quote':
             return (
-              <blockquote key={index}>
+              <blockquote key={index} className="border-l-4 border-gray-300 pl-4">
                 <p
+                  className="ce-paragraph"
                   dangerouslySetInnerHTML={{ __html: block.data.text }}
                 />
-                <cite>{block.data.caption}</cite>
+                <cite className="text-gray-500">{block.data.caption}</cite>
               </blockquote>
             );
 
@@ -132,7 +137,7 @@ function BlogDetail() {
                   alt={block.data.caption}
                   className="rounded-lg shadow-md"
                 />
-                <figcaption className="text-center">{block.data.caption}</figcaption>
+                <figcaption className="image-tool__caption">{block.data.caption}</figcaption>
               </figure>
             );
 
@@ -150,18 +155,19 @@ function BlogDetail() {
   if (!blog) return <div className="text-center p-10">Blog post not found.</div>;
 
   return (
+    <div className='pt-10'>
     <div className="bg-gray-50 min-h-screen">
       <Toaster position="top-center" />
 
       {/* --- Header --- */}
       <header className="border-b bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <Link to="/" className="text-gray-600 hover:text-gray-900">
-            &larr; Back to Home
+          <Link to="/admin" className="text-black hover:text-gray-900">
+             Back to Home
           </Link>
           <Link
             to={`/edit/${blog._id}`}
-            className="bg-gray-200 text-gray-800 text-sm rounded-full px-4 py-1.5 hover:bg-gray-300 transition-colors"
+            className="bg-[rgba(144,0,22,0.8)] text-white text-sm rounded-full px-4 py-1.5 hover:bg-gray-300 transition-colors"
           >
             Edit Post
           </Link>
@@ -190,8 +196,9 @@ function BlogDetail() {
           </p>
         </div>
 
-        <div className="prose prose-lg max-w-none">{renderContent(blog.content)}</div>
+        <div>{renderContent(blog.content)}</div>
       </main>
+    </div>
     </div>
   );
 }
