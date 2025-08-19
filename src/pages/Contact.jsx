@@ -44,10 +44,10 @@ const Contact = () => {
     setIsSending(true);
 
     emailjs.send(
-      'service_a9134bz',      // <-- Service ID 
-      'template_q78g9fh',     // <-- Template ID 
+      'service_56d0guo',      // <-- Service ID 
+      'template_jm91jze',     // <-- Template ID 
       formData,
-      '2K8Ao7WOBPjHA8AYH'       // <-- Public Key 
+      '4BGZK3iv6ZYXuI3kI'       // <-- Public Key 
     )
     .then((result) => {
         console.log(result.text);
