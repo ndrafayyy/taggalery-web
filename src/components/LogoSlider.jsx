@@ -6,102 +6,70 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/autoplay';
 
-import LogoGridCard from './LogoGridCard';
+const totalSlides = 5; // ganti sesuai jumlah screenshot
+const slides = Array.from({ length: totalSlides }, (_, i) => `/assets/logos/slide-${i}.png`);
 
-// 1. Ambil semua logo
-const totalLogos = 48;
-const logos = Array.from({ length: totalLogos }, (_, i) => `/assets/logos/logo-${i}.png`);
-
-// 2. Pecah menjadi kelompok berisi 16 logo (4x4 grid)
-const chunkSize = 16;
-const logoChunks = [];
-for (let i = 0; i < logos.length; i += chunkSize) {
-  logoChunks.push(logos.slice(i, i + chunkSize));
-}
-
-// 3. Gandakan agar swiper bisa looping
-const loopChunks = [...logoChunks, ...logoChunks]; // 6 slides total
+// Tinggi slide sama dengan versi grid 4x4
+const itemHeight = 250;
+const gapY = 24;
+const swiperHeight = itemHeight * 2 + gapY; // = 524px
 
 const LogoSlider = () => {
   const swiperNavPrevRef = useRef(null);
   const swiperNavNextRef = useRef(null);
 
   return (
-    <div className="relative max-w-6xl mx-auto py-10 px-36 bg-transparent">
-      {/* Tombol navigasi kustom diletakkan di luar kontainer Swiper */}
+    <div className="relative max-w-3xl mx-auto py-10 px-10 bg-transparent">
+      {/* Tombol Navigasi */}
       <div
         ref={swiperNavPrevRef}
-        className="absolute left-0 top-1/2 -translate-y-1/2 cursor-pointer z-10 p-2 text-white "
+        className="absolute -left-16 top-1/2 -translate-y-1/2 cursor-pointer z-10 p-3 text-white hover:text-white/70 transition"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          strokeWidth={1.5}
-          stroke="currentColor"
-          className="w-8 h-8"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M15.75 19.5L8.25 12l7.5-7.5"
-          />
-        </svg>
+        <i className="ri-arrow-left-s-line text-5xl"></i>
       </div>
+
       <div
         ref={swiperNavNextRef}
-        className="absolute right-0 top-1/2 -translate-y-1/2 cursor-pointer z-10 p-2 text-white "
+        className="absolute -right-16 top-1/2 -translate-y-1/2 cursor-pointer z-10 p-3 text-white hover:text-white/70 transition"
       >
-        <svg
-          xmlns="http://www.w3.org/2000/svg"
-          fill="none"
-          viewBox="0 0 24 24"
-          strokeWidth={1.5}
-          stroke="currentColor"
-          className="w-8 h-8"
-        >
-          <path
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            d="M8.25 4.5l7.5 7.5-7.5 7.5"
-          />
-        </svg>
+        <i className="ri-arrow-right-s-line text-5xl"></i>
       </div>
+
 
       <Swiper
         modules={[Autoplay, Navigation]}
-        // Menghubungkan tombol kustom dengan Swiper
         navigation={{
           prevEl: swiperNavPrevRef.current,
           nextEl: swiperNavNextRef.current,
         }}
+        onBeforeInit={(swiper) => {
+          swiper.params.navigation.prevEl = swiperNavPrevRef.current;
+          swiper.params.navigation.nextEl = swiperNavNextRef.current;
+        }}
         loop
         centeredSlides
-        slidesPerView={2}
-        spaceBetween={-200}
+        slidesPerView={1.5}
+        spaceBetween={-106}
         autoplay={{
-          delay: 2000,
+          delay: 2500,
           disableOnInteraction: false,
           pauseOnMouseEnter: true,
         }}
-        // Memastikan ref terhubung sebelum Swiper diinisialisasi
-        onBeforeInit={(swiper) => {
-          if (swiper.params.navigation) {
-            swiper.params.navigation.prevEl = swiperNavPrevRef.current;
-            swiper.params.navigation.nextEl = swiperNavNextRef.current;
-          }
-        }}
         className="group"
       >
-        {loopChunks.map((chunk, idx) => (
+        {slides.map((src, idx) => (
           <SwiperSlide key={idx}>
             {({ isActive }) => (
               <div
-                className={`transition-transform duration-500 ease-in-out ${
-                  isActive ? 'scale-100' : 'scale-70 opacity-50'
+                className={`h-[${swiperHeight}px] flex items-center justify-center transition-transform duration-500 ease-in-out ${
+                  isActive ? 'scale-100' : 'scale-60 opacity-50'
                 }`}
               >
-                <LogoGridCard logos={chunk} />
+                <img
+                  src={src}
+                  alt={`slide-${idx}`}
+                  className="max-h-full max-w-full object-contain rounded-2xl shadow-lg"
+                />
               </div>
             )}
           </SwiperSlide>

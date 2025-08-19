@@ -90,7 +90,7 @@ const Contact = () => {
         <div className="relative z-10 grid grid-cols-1 md:grid-cols-3 gap-8 ">
           {/* Section Kiri: Formulir Kontak */}
           <div className='col-span-1 p-4 w-100'>
-            <h1 className='text-lg font-semibold mb-6'>Nama Lengkap</h1>
+            <h1 className='text-lg font-semibold mb-2'>Nama Lengkap</h1>
             <form className='space-y-4'>
               <div>
                 <input 
@@ -135,14 +135,14 @@ const Contact = () => {
           </div>
 
           {/* Section Tengah: Live Chat dan Social Media */}
-          <div className='flex flex-col space-y-3.5 pt-5 mx-18'>
+          <div className='flex flex-col space-y-3.5 pt-7 mx-18'>
             {/* Live chat with us */}
             <div className='flex flex-col'>
               <i className='ri-whatsapp-line text-4xl'></i>
               <h2 className='text-lg font-semibold'>Live chat with us</h2>
               <a 
                 href='#' 
-                className='bg-[#4B0000] text-white py-1 p-3 px-19 rounded-full text-base font-medium mt-4 w-fit'>
+                className='bg-[#bd7d71] hover:bg-[#977069] text-white py-1 p-3 px-19 rounded-full text-base font-medium mt-4 w-fit'>
                 Chat now
               </a>
             </div>
@@ -153,8 +153,8 @@ const Contact = () => {
               <h2 className='text-lg font-semibold'>Send us an email</h2>
               <a 
                 href='#' 
-                className='bg-[#4B0000] text-white py-1 px-19 rounded-full text-base font-medium mt-4 w-fit'>
-                Chat now
+                className='bg-[#bd7d71] hover:bg-[#977069] text-white py-1 px-19 rounded-full text-base font-medium mt-4 w-fit'>
+                Contact us
               </a>
             </div>
             
@@ -179,10 +179,10 @@ const Contact = () => {
           </div>
 
           {/* Section Kanan: Get in touch */}
-          <div className='col-span-1 p-0 flex overflow-hidden items-center w-full z-11'>
+          <div className='col-span-1 p-0 flex overflow-hidden items-center w-full z-11 '>
             <img 
-              src='/assets/foto-ContactPage/foto-bgC.png' 
-              className='absolute w-120 h-105 object-cover rounded-lg -mr-12 ' 
+              src='/assets/foto-ContactPage/foto-bgCC.jpg' 
+              className='absolute w-110 h-95 object-cover rounded-lg -mr-11 brightness-60 ' 
               alt='background' 
               style={{ right: 0 }}
             />

@@ -11,15 +11,28 @@ import AdminDashboard from './admin/pages/AdminDashboard';
 import CreatePost from './admin/pages/CreatePost';
 import EditPost from './admin/pages/EditPost';
 import BlogDetail from './admin/pages/BlogDetail';
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import SignInPage from "./admin/pages/SignInPage";
 import SignUpPage from "./admin/pages/SignUpPage";
 import ProtectedRoute from "./components/ProtectedRoute";
-function App() {
-  
 
+// Komponen ScrollToTop
+function ScrollToTop() {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
+  return null;
+}
+
+function App() {
   return (
     <BrowserRouter>
-    <Navbar/>
+      <ScrollToTop /> {/* Tambahkan di sini */}
+      <Navbar />
       <Routes>
         <Route path='/' element={<Home/>}></Route>
         <Route path='/profile' element={<Profile/>}></Route>
@@ -31,10 +44,10 @@ function App() {
         <Route path="/sign-up" element={<SignUpPage />} />
 
         <Route element={<ProtectedRoute />}>
-          <Route path="/admin" element={<AdminDashboard />} />
-          <Route path="/blog/:slug" element={<BlogDetail />} />
-          <Route path="/create" element={<CreatePost />} />
-          <Route path="/edit/:id" element={<EditPost />} />
+        <Route path="/admin" element={<AdminDashboard />} />
+        <Route path="/blog/:slug" element={<BlogDetail />} />
+        <Route path="/create" element={<CreatePost />} />
+        <Route path="/edit/:id" element={<EditPost />} />
         </Route>
       </Routes>
     </BrowserRouter>
