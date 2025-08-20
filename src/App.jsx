@@ -16,6 +16,7 @@ import { useLocation } from "react-router-dom";
 import SignInPage from "./admin/pages/SignInPage";
 import SignUpPage from "./admin/pages/SignUpPage";
 import ProtectedRoute from "./components/ProtectedRoute";
+import ArticleDetail from "./pages/ArticleDetail";
 
 // Komponen ScrollToTop
 function ScrollToTop() {
@@ -42,6 +43,7 @@ function App() {
         <Route path='/contact' element={<Contact/>}></Route>
         <Route path="/sign-in" element={<SignInPage />} />
         <Route path="/sign-up" element={<SignUpPage />} />
+        <Route path='/artikel/:slug' element={<ArticleDetail />} />
 
         <Route element={<ProtectedRoute />}>
         <Route path="/admin" element={<AdminDashboard />} />

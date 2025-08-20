@@ -23,7 +23,7 @@
 }
 
 .ce-header {
-  @apply font-serif text-black;
+  @apply font-sans text-black;
 }
 
 .ce-block h1, .ce-header--h1 {
@@ -54,3 +54,22 @@ li {
   @apply mb-1;
 }
 
+.article-content .ce-header {
+  @apply font-sans text-white;
+}
+
+.article-content .ce-block h1, .ce-header--h1 {
+  @apply text-4xl font-bold mb-4;
+}
+
+.article-content.ce-block h2, .ce-header--h2 {
+  @apply text-3xl font-bold mb-3;
+}
+
+.article-content.ce-block h3, .ce-header--h3 {
+  @apply text-2xl font-bold mb-2;
+}
+
+.article-content .ce-paragraph {
+  @apply text-white;
+}

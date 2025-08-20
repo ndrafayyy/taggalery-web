@@ -1,54 +1,63 @@
-import React from 'react'
+import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
+import axios from 'axios';
 
-const Articles = () => {
+function Articles() {
+  const [blogs, setBlogs] = useState([]);
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const res = await axios.get('http://localhost:5000/api/blogs');
+        setBlogs(res.data);
+      } catch (error) {
+        console.error('Error fetching blogs:', error);
+      }
+    };
+    fetchBlogs();
+  }, []);
+
+  const createPreview = (content) => {
+  try {
+    const parsed = JSON.parse(content);
+    // Cari blok pertama yang merupakan paragraf ATAU header
+    const textBlock = parsed.blocks.find(block => block.type === 'paragraph' || block.type === 'header');
+    
+    if (!textBlock) return ''; // Jika tidak ada teks sama sekali
+    
+    // Proses untuk menghapus tag HTML dari teks
+    const tempDiv = document.createElement('div');
+    tempDiv.innerHTML = textBlock.data.text;
+    let plainText = tempDiv.textContent || tempDiv.innerText || '';
+    
+    // Potong teks jika lebih dari 150 karakter
+    return plainText.length > 150 ? plainText.substring(0, 150) + '...' : plainText;
+  } catch { 
+    return 'No preview available'; 
+  }
+};
+
   return (
-    <div className='relative w-full max-w-[1440px] max-h-234 mx-auto bg-[#8a0000] text-white flex flex-col justify-center p-8 md:p-0 '>
-
-      {/* Background Dekoratif */}
-      <div className='overflow-hidden absolute top-0 right-0 w-full h-full z-[1]'>
-        <img
-          src="/assets/foto-ServicePage/bg-kanan-atas.png"
-          alt="Elemen dekoratif kanan"
-          className="absolute -top-1 -right-2 w-[300px] h-[480px] pointer-events-none"
-        />
-      </div>
-
-      {/* Konten Utama */}
-      <div className='relative bg-[rgba(94,1,0,1)] p-10 rounded-t-[130px] lg:flex mt-25 z-[2] '>
-        
-        {/* Left Section */}
-<div className="lg:w-1/2 flex flex-col justify-center pb-26 ml-12 mb-10 lg:mb-0">
-    <h2 className="text-5xl md:text-4xl font-bold mb-4 text-white">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-    </h2>
-    <p className="text-xl mb-2 max-w-md text-gray-200">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-    </p>
-    <div className='flex gap-2'>
-        <div class="bg-red-400 rounded-full w-6 h-6 flex items-center justify-center border-2 border-black"><i class="ri-user-line text-black"></i></div>
-        <h3 className='text-sm'>Taggallery</h3>
-    </div>
-    <h2 className="text-5xl md:text-2xl font-bold mb-4 mt-4 text-white">
-        Lorem ipsum dolor sit amet, consectetur<br/>adipiscing elit.
-    </h2>
-    <p className="text-xl mb-2 max-w-md text-gray-200">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
-    </p>
-</div>
-
-{/* Right Section */}
-<div className="lg:w-1/2 mt-8 lg:mt-0 lg:-ml-18 justify-center items-center">
-    <h1 className='text-right mb-2 font-semibold'>Aug,10 2025</h1>
-    <img
-        src="/assets/foto-ArticlesPage/foto-blog.png"
-        alt="Main Image"
-        className="w-full h-105 object-cover rounded-lg"
-    />
-</div>
-
+    <div className="pt-20 bg-gradient-to-br from-[#8a0000] to-[#4d0000] min-h-screen p-8">
+      <div className="max-w-7xl mx-auto">
+        <h1 className="text-4xl font-bold text-white mb-8">Semua Artikel</h1>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {blogs.map((blog) => (
+            <div key={blog._id} className="bg-white rounded-lg shadow-md overflow-hidden flex flex-col">
+              <img src={`http://localhost:5000${blog.bannerImage}`} alt={blog.title} className="w-full h-48 object-cover" />
+              <div className="p-6 flex flex-col flex-grow">
+                <h2 className="text-xl font-bold mb-2">{blog.title}</h2>
+                <p className="text-gray-600 text-sm mb-4 flex-grow line-clamp-3">{createPreview(blog.content)}</p>
+                <Link to={`/artikel/${blog.slug}`} className="text-red-600 hover:underline font-semibold mt-auto">
+                  Read More
+                </Link>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
-  )
+  );
 }
 
-export default Articles
+export default Articles;
