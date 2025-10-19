@@ -1,10 +1,9 @@
-// src/components/LatestArticles.jsx
-
 import React from 'react';
 import { Link } from 'react-router-dom';
 
+const apiUrl = import.meta.env.VITE_API_BASE_URL;
 const LatestArticles = ({ articles, currentArticleId }) => {
-  const filteredArticles = articles.filter(article => article._id !== currentArticleId).slice(0, 4);
+  const filteredArticles = articles.filter(article => article.id !== currentArticleId).slice(0, 4);
 
   return (
     <div className="w-full mt-12">
@@ -13,12 +12,11 @@ const LatestArticles = ({ articles, currentArticleId }) => {
         {filteredArticles.map(article => (
           <Link 
             to={`/artikel/${article.slug}`} 
-            key={article._id} 
+            key={article.id} 
             className="flex items-center gap-4 hover:bg-white/10 p-2 rounded-lg transition-colors"
           >
-            {/* --- TAMBAHKAN GAMBAR DI SINI --- */}
             <img 
-              src={`http://localhost:5000${article.bannerImage}`} 
+              src={article.banner_url || `${apiUrl}/storage/${article.banner}`}
               alt={article.title}
               className="w-36 h-24 object-cover rounded-md flex-shrink-0"
             />

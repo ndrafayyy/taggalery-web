@@ -14,106 +14,113 @@ function EditPost() {
   const { id } = useParams();
   const editorRef = useRef(null);
   const navigate = useNavigate();
+  const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
   const [title, setTitle] = useState('');
   const [bannerImage, setBannerImage] = useState(null);
   const [bannerPreview, setBannerPreview] = useState('');
   const [initialContent, setInitialContent] = useState(null);
 
+  // Banner preview
   useEffect(() => {
-    if (bannerImage) {
-      const objectUrl = URL.createObjectURL(bannerImage);
-      setBannerPreview(objectUrl);
-      return () => URL.revokeObjectURL(objectUrl);
-    }
+    if (!bannerImage) return;
+    const objectUrl = URL.createObjectURL(bannerImage);
+    setBannerPreview(objectUrl);
+    return () => URL.revokeObjectURL(objectUrl);
   }, [bannerImage]);
 
+  // Fetch existing blog data
   useEffect(() => {
     const fetchBlogData = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/blogs/${id}`);
+        const { data } = await axios.get(`${apiUrl}/api/blogs/${id}`);
+
         setTitle(data.title);
+
         if (data.bannerImage) {
-          setBannerPreview(`http://localhost:5000${data.bannerImage}`);
+          setBannerPreview(`${apiUrl}${data.bannerImage}`);
+        } else if (data.banner_url) {
+          setBannerPreview(data.banner_url);
+        } else if (data.banner) {
+          setBannerPreview(`${apiUrl}/storage/${data.banner}`);
         }
-        setInitialContent(JSON.parse(data.content));
+
+        let parsedContent;
+        try {
+          parsedContent =
+            typeof data.content === 'string'
+              ? JSON.parse(data.content)
+              : data.content;
+        } catch (err) {
+          console.error('Content parsing error:', err);
+          parsedContent = { blocks: [] };
+        }
+
+        setInitialContent(parsedContent);
       } catch (error) {
-        toast.error("Failed to load blog data.");
-        console.error("Fetch error:", error);
+        toast.error('Failed to load blog data.');
+        console.error('Fetch error:', error);
       }
     };
     fetchBlogData();
-  }, [id]);
+  }, [id, apiUrl]);
 
+  // Init EditorJS with existing content
   useEffect(() => {
-    if (initialContent && !editorRef.current) {
-      const editor = new EditorJS({
-        holder: 'editorjs',
-        data: initialContent,
-        tools: {
-          header: {
-            class: Header,
-            inlineToolbar: true,
-            config: { placeholder: 'Enter a heading' },
-          },
-          paragraph: {
-            class: Paragraph,
-            inlineToolbar: true,
-            config: { placeholder: 'Start typing your paragraph...' },
-          },
-          list: {
-            class: List,
-            inlineToolbar: true,
-          },
-          quote: {
-            class: Quote,
-            inlineToolbar: true,
-          },
-          image: {
-            class: Image,
-            config: {
-              uploader: {
-                async uploadByFile(file) {
-                  const formData = new FormData();
-                  formData.append('bannerImage', file);
-                  try {
-                    const response = await axios.post(
-                      'http://localhost:5000/api/blogs/upload-image',
-                      formData,
-                      {
-                        headers: { 'Content-Type': 'multipart/form-data' },
-                      }
-                    );
-                    return {
-                      success: 1,
-                      file: {
-                        url: `http://localhost:5000${response.data.url}`,
-                      },
-                    };
-                  } catch (error) {
-                    toast.error('Image upload failed!');
-                    return {
-                      success: 0,
-                      file: { url: '' },
-                    };
-                  }
-                },
+    if (!initialContent || editorRef.current) return;
+
+    const editor = new EditorJS({
+      holder: 'editorjs',
+      data: initialContent,
+      tools: {
+        header: {
+          class: Header,
+          inlineToolbar: true,
+          config: { placeholder: 'Enter a heading' },
+        },
+        paragraph: {
+          class: Paragraph,
+          inlineToolbar: true,
+          config: { placeholder: 'Start typing your paragraph...' },
+        },
+        list: { class: List, inlineToolbar: true },
+        quote: { class: Quote, inlineToolbar: true },
+        checklist: { class: Checklist, inlineToolbar: true },
+        image: {
+          class: Image,
+          config: {
+            uploader: {
+              async uploadByFile(file) {
+                const formData = new FormData();
+                formData.append('image', file);
+                try {
+                  const response = await axios.post(
+                    `${apiUrl}/api/blogs/upload-image`,
+                    formData,
+                    { headers: { 'Content-Type': 'multipart/form-data' } }
+                  );
+                  return { success: 1, file: { url: response.data.url } };
+                } catch (error) {
+                  toast.error('Image upload failed!');
+                  return { success: 0, file: { url: '' } };
+                }
               },
             },
           },
         },
-        onReady: () => console.log('Editor.js is ready.'),
-      });
-      editorRef.current = editor;
-    }
+      },
+      onReady: () => console.log('Editor.js ready.'),
+    });
+
+    editorRef.current = editor;
 
     return () => {
-      if (editorRef.current && typeof editorRef.current.destroy === 'function') {
+      if (editorRef.current?.destroy) {
         editorRef.current.destroy();
         editorRef.current = null;
       }
     };
-  }, [initialContent]);
+  }, [initialContent, apiUrl]);
 
   const handleRemoveBanner = () => {
     setBannerImage(null);
@@ -122,34 +129,29 @@ function EditPost() {
 
   const handleUpdate = async (e) => {
     e.preventDefault();
-
-    if (!title.trim()) {
-      return toast.error("Please provide a title.");
-    }
-
-    if (!editorRef.current) {
-      return toast.error("Editor is not ready. Please wait.");
-    }
+    if (!title.trim()) return toast.error('Please provide a title.');
+    if (!editorRef.current) return toast.error('Editor is not ready.');
 
     try {
       const editorData = await editorRef.current.save();
       const formData = new FormData();
       formData.append('title', title);
       formData.append('content', JSON.stringify(editorData));
-      if (bannerImage) {
-        formData.append('bannerImage', bannerImage);
-      }
+      if (bannerImage) formData.append('banner', bannerImage);
 
-      const res = await axios.put(`http://localhost:5000/api/blogs/${id}`, formData, {
+      const res = await axios.post(`${apiUrl}/api/blogs/${id}?_method=PUT`, formData, {
         headers: { 'Content-Type': 'multipart/form-data' },
       });
 
-      const updatedSlug = res.data.slug;
-
       toast.success('Blog updated successfully!');
-      navigate(`/blog/${updatedSlug}`);
+      navigate(`/blog/${res.data.slug}`);
     } catch (error) {
-      toast.error(`Error updating blog: ${error.response?.data?.message || 'Check server or input'}`);
+      console.error('Update error:', error.response?.data || error.message);
+      toast.error(
+        `Error updating blog: ${
+          error.response?.data?.message || 'Check server or input'
+        }`
+      );
     }
   };
 
@@ -162,6 +164,8 @@ function EditPost() {
   return (
     <div className="bg-white min-h-screen">
       <Toaster position="top-center" />
+
+      {/* Header */}
       <header className="sticky top-0 left-0 w-full bg-white bg-opacity-95 backdrop-blur-sm border-b border-gray-200 z-50">
         <div className="max-w-4xl mx-auto px-4">
           <div className="flex justify-between items-center py-3">
@@ -175,8 +179,10 @@ function EditPost() {
         </div>
       </header>
 
+      {/* Main */}
       <main className="max-w-3xl mx-auto px-4 py-8">
         <form onSubmit={(e) => e.preventDefault()}>
+          {/* Banner */}
           <div className="mb-8">
             <label className="block text-gray-500 text-sm mb-2">Banner Image</label>
             {bannerPreview ? (
@@ -219,6 +225,7 @@ function EditPost() {
             />
           </div>
 
+          {/* Title */}
           <textarea
             value={title}
             onChange={handleTitleChange}
@@ -227,6 +234,7 @@ function EditPost() {
             rows={1}
           />
 
+          {/* Editor */}
           <div id="editorjs" className="font-serif prose-lg max-w-none" />
         </form>
       </main>

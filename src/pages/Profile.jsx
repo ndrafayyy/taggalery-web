@@ -7,6 +7,7 @@ import "slick-carousel/slick/slick-theme.css";
 
 import SliderTeam from '../components/SliderTeam';
 
+
 // --- Komponen untuk tombol navigasi slider ---
 const NextArrow = (props) => {
   const { onClick } = props;
@@ -55,11 +56,11 @@ const Profile = () => {
   // --- Daftar gambar untuk background slider ---
   const backgroundImages = [
     {
-      src: "assets/foto-ProfilPage/bg-top.png", // Gambar pertama Anda
+      src: "assets/foto-ProfilPage/bg-top-fix.jpg", // Gambar pertama Anda
       alt: "Gambar branding 1"
     },
     {
-      src: "assets/foto-ProfilPage/bg-top-2.png", // Ganti dengan path gambar kedua Anda
+      src: "assets/foto-ProfilPage/bg-top-2.jpg", // Ganti dengan path gambar kedua Anda
       alt: "Gambar branding 2"
     }
   ];
@@ -88,7 +89,20 @@ const Profile = () => {
   );
 
   return (
+    
     <div>
+      <style>
+        {`
+          html, body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: hidden;
+            background-color: #8a0000;
+          }
+        `}
+      </style>
       {/* section 1 (TIDAK DIUBAH) */}
       <div className="relative w-full h-[643px] bg-gradient-to-br from-[#4B0000] to-[#B30000] overflow-hidden">
         <div className="pt-10 sm:pt-16 md:pt-16">
@@ -114,42 +128,80 @@ const Profile = () => {
 
 
 {/* section 2 (INI BAGIAN YANG DIUBAH) */}
-      <section 
-        className="bg-cover bg-center bg-no-repeat py-16 px-4 sm:px-6 lg:px-8" 
-        style={{ backgroundImage: "url('/assets/foto-ProfilPage/bg-2.png')" }}
-      >
-        <div className="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 lg:grid-cols-2">
-          
-          {/* Kolom Kiri: Galeri Foto Collage */}
-          <div className="grid h-[550px] md:h-[500px] w-[690px] grid-cols-3 grid-rows-3 gap-2 translate-x-10">
-            <ImageBox src={whoWeAreImages[0]} alt="Tim bekerja" className="col-span-1 row-span-2" />
-            <ImageBox src={whoWeAreImages[1]} alt="Kerja sama bisnis" className="col-span-2 row-span-1" />
-            <ImageBox src={whoWeAreImages[2]} alt="Produksi film" className="col-span- row-span-1" />
-            <ImageBox src={whoWeAreImages[3]} alt="Desain digital" className="col-span-1 row-span-1" />
-            <ImageBox src={whoWeAreImages[4]} alt="Tim produksi video" className="col-span-2" />
-            <ImageBox src={whoWeAreImages[5]} alt="Diskusi tim kreatif" className="col-span-1 row-span-" />
-          </div>
+      {/* section 2 (RESPONSIVE) */}
+{/* section 2 (RESPONSIVE + DESKTOP SESUAI DESAIN BARU) */}
+<section
+  className="bg-cover bg-center bg-no-repeat py-10 sm:py-16 px-4 sm:px-6 lg:px-8"
+  style={{ backgroundImage: "url('/assets/foto-ProfilPage/bg-2.png')" }}
+>
+  <div className="container mx-auto grid max-w-7xl grid-cols-1 items-center gap-8 lg:gap-12 lg:grid-cols-2">
+    
+    {/* Kolom Kiri: Galeri Foto */}
+    <div 
+      className="
+        grid w-full mx-auto
+        grid-cols-2 sm:grid-cols-3 gap-2
+        auto-rows-[200px] sm:auto-rows-[150px] md:auto-rows-[170px] 
+        lg:h-[550px] lg:w-[690px] lg:grid-cols-3 lg:grid-rows-3 lg:translate-x-10
+      "
+    >
+      {/* === Mobile/Tablet pakai default (auto-rows) === */}
+      {/* === Desktop pakai fixed grid 3x3 === */}
+      <ImageBox src={whoWeAreImages[0]} alt="Tim bekerja" className="col-span-1 sm:row-span-2 md:row-span-2 lg:col-span-1 lg:row-span-2" />
+      <ImageBox src={whoWeAreImages[1]} alt="Kerja sama bisnis" className="col-span-1 sm:col-span-2 row-span-1 lg:col-span-2 lg:row-span-1" />
+      <ImageBox src={whoWeAreImages[2]} alt="Produksi film" className="col-span-1 row-span-1 lg:col-span-1 lg:row-span-1" />
+      <ImageBox src={whoWeAreImages[3]} alt="Desain digital" className="col-span-1 row-span-1 lg:col-span-1 lg:row-span-1" />
+      <ImageBox src={whoWeAreImages[4]} alt="Tim produksi video" className="col-span-1 sm:col-span-2 row-span-1 lg:col-span-2 lg:row-span-1" />
+      <ImageBox src={whoWeAreImages[5]} alt="Diskusi tim kreatif" className="col-span-1 row-span-1 lg:col-span-1 lg:row-span-1" />
+    </div>
 
-          {/* Kolom Kanan: Teks Deskripsi */}
-          <div className="text-white ml-38">
-            <h2 className="text-5xl font-bold tracking-tight sm:text-5xl">
-              Who We Are?
-            </h2>
-            <p className="mt-6 text-[22px]  leading-tight">
-              Tanggallery adalah Creative< br />Digital Agency yang telah< br />hadir sejak 2021 untuk< br />membantu brand berkembang< br />lebih kreatif, strategis, dan< br />berdampak.
-            </p>
-            <p className="mt-4 text-[22px] leading-tight">
-              Dibangun oleh tim muda yang< br />penuh ide dan energi, kami< br />terdiri dari para videografer,< br />fotografer, desainer, hingga< br />digital marketer yang telah< br />berpengalaman menangani< br />berbagai proyek kreatif dan< br />brand lokal hingga nasional.
-            </p>
-          </div>
-          
-        </div>
-      </section>
+    {/* Kolom Kanan: Teks */}
+    <div className="text-white mt-10 lg:mt-0 text-center lg:text-left lg:ml-40 xl:ml-36 2xl:ml-40  lg:max-w-[400px] lg:gap-6">
+      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight">
+        Who We Are?
+      </h2>
+      {/* Versi mobile/tablet = normal paragraf */}
+      {/* Versi desktop = pakai <br/> seperti desainmu */}
+      <p className="mt-4 sm:mt-6 text-base sm:text-lg md:text-xl lg:hidden">
+        Tanggallery adalah Creative Digital Agency yang telah hadir sejak 2021
+        untuk membantu brand berkembang lebih kreatif, strategis, dan berdampak.
+      </p>
+      <p className="mt-3 sm:mt-4 text-base sm:text-lg md:text-xl lg:hidden">
+        Dibangun oleh tim muda yang penuh ide dan energi, kami terdiri dari para
+        videografer, fotografer, desainer, hingga digital marketer yang telah
+        berpengalaman menangani berbagai proyek kreatif dan brand lokal hingga
+        nasional.
+      </p>
+
+      {/* Hanya muncul di desktop */}
+      <p className="hidden lg:block mt-6 text-[22px] leading-tight">
+        Tanggallery adalah Creative <br />
+        Digital Agency yang telah <br />
+        hadir sejak 2021 untuk <br />
+        membantu brand berkembang <br />
+        lebih kreatif, strategis, dan <br />
+        berdampak.
+      </p>
+      <p className="hidden lg:block mt-4 text-[22px] leading-tight">
+        Dibangun oleh tim muda yang <br />
+        penuh ide dan energi, kami <br />
+        terdiri dari para videografer, <br />
+        fotografer, desainer, hingga <br />
+        digital marketer yang telah <br />
+        berpengalaman menangani <br />
+        berbagai proyek kreatif dan <br />
+        brand lokal hingga nasional.
+      </p>
+    </div>
+  </div>
+</section>
+
+
       {/* section 2 */}
 
 
 {/* MEET OUR CREATIVE TEAM */}
-<div className="relative w-full max-w-[1440px] mx-auto bg-gradient-to-br from-[#4B0000] to-[#B30000] bg-[url('/assets/foto-ProfilPage/bg-4.png')] bg-cover bg-center bg-blend-multiply text-white text-center py-20 overflow-hidden">
+<div className="relative w-full max-w-[1440px] lg:max-w-full mx-auto bg-gradient-to-br from-[#4B0000] to-[#B30000] bg-[url('/assets/foto-ProfilPage/bg-4.png')] bg-cover bg-center bg-blend-multiply text-white text-center py-20 overflow-hidden">
 
   {/* ===== INI FOTO TAMBAHANNYA (DI BAWAH foto-3) ===== */}
   {/* Foto ini memiliki z-index di antara background (-z-0 yang setara dengan z-0) dan foto-3 (z-[5]) */}
@@ -163,7 +215,7 @@ const Profile = () => {
     src='/assets/foto-ProfilPage/element-kiri.png' // <-- Pastikan path dan nama file sudah benar
     alt="Elemen dekoratif kiri"
     // Atur posisi, ukuran, dan z-index di sini
-    className="absolute top-90 -left-4 z-[1] w-[300px] h-[480px] pointer-events-none"
+    className="absolute top-90 -left-4 md: lg: z-[1] w-[300px] h-[480px] pointer-events-none"
   />
   {/* ================================================= */}
 
@@ -171,7 +223,7 @@ const Profile = () => {
   <div className='absolute top-0 left-0 right-0 h-[400px] flex justify-center items-start pt-20 z-[5]'>
     <img
       src='/assets/foto-ProfilPage/bg-tengah.jpg'
-      className='w-full max-w-[1240px] h-full object-cover brightness-80 rounded-[70px]'
+      className='w-full lg:max-w-[1450px] md:max-w-[750px] 2xl:max-w-[2000px] md:mx-1 lg:mx-4 h-full  object-cover brightness-80 rounded-[70px]'
       alt='foto bg'
     />
   </div>

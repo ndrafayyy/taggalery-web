@@ -37,7 +37,7 @@ const TeamSection = () => {
         </div>
 
         {/* GRID UNTUK SEMUA ANGGOTA TIM LAINNYA */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4 max-w-4xl">
+        <div className=" mr-2 -ml-2 md:mx-0 grid grid-cols-2 md:grid-cols-3 gap-6 mt-4 max-w-4xl">
           {members.map((member, index) => (
             <div key={index} className="bg-[#650000] p-6 rounded-lg text-center transition-transform duration-300 hover:scale-105 hover:shadow-xl flex flex-col items-center justify-center mb-4 pt-3 w-46.5 h-62">
               <div className="w-36 h-36 mx-auto rounded-full overflow-hidden mb-4 ">

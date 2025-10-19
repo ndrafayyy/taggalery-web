@@ -4,33 +4,45 @@ import axios from 'axios';
 import { Toaster, toast } from 'react-hot-toast';
 
 function formatDate(dateString) {
+  if (!dateString) return 'Date not available';
+
+  const date = new Date(dateString);
+  if (isNaN(date.getTime())) return 'Invalid Date';
+
   const options = { year: 'numeric', month: 'long', day: 'numeric' };
-  return new Date(dateString).toLocaleDateString(undefined, options);
+  return date.toLocaleDateString(undefined, options);
 }
 
 function BlogDetail() {
   const { slug } = useParams();
   const [blog, setBlog] = useState(null);
   const [loading, setLoading] = useState(true);
+  const apiUrl = import.meta.env.VITE_API_BASE_URL;
 
   useEffect(() => {
     const fetchBlog = async () => {
       try {
-        const { data } = await axios.get(`http://localhost:5000/api/blogs/slug/${slug}`);
+        const { data } = await axios.get(`${apiUrl}/api/blogs/slug/${slug}`);
         setBlog(data);
       } catch (error) {
-        console.error('Error fetching blog:', error);
-        toast.error('Could not load the blog post.');
+        console.error('Error fetching blog:', error.response?.data || error.message);
+        toast.error(
+          'Could not load the blog post: ' +
+            (error.response?.data?.error || error.message)
+        );
       } finally {
         setLoading(false);
       }
     };
+
     fetchBlog();
   }, [slug]);
 
   const renderContent = (content) => {
     try {
-      const parsedContent = typeof content === 'string' ? JSON.parse(content) : content;
+      const parsedContent =
+        typeof content === 'string' ? JSON.parse(content) : content;
+
       if (!parsedContent || !parsedContent.blocks) {
         return <p>Content is not available.</p>;
       }
@@ -60,7 +72,7 @@ function BlogDetail() {
           case 'list': {
             const style = block.data.style;
 
-            // Checklists
+            // Checklist
             if (style === 'checklist') {
               return (
                 <div key={index} className="my-4">
@@ -87,7 +99,7 @@ function BlogDetail() {
               );
             }
 
-            // Ordered or Unordered Lists
+            // Ordered / Unordered list
             const listItems = block.data.items.map((item, i) => (
               <li key={i} dangerouslySetInnerHTML={{ __html: item.content }} />
             ));
@@ -112,15 +124,21 @@ function BlogDetail() {
                   {listItems}
                 </ol>
               );
-            } else {
-              return <ul key={index}className="list-disc pl-5 mb-2">
-                {listItems}</ul>;
             }
+
+            return (
+              <ul key={index} className="list-disc pl-5 mb-2">
+                {listItems}
+              </ul>
+            );
           }
 
           case 'quote':
             return (
-              <blockquote key={index} className="border-l-4 border-gray-300 pl-4">
+              <blockquote
+                key={index}
+                className="border-l-4 border-gray-300 pl-4"
+              >
                 <p
                   className="ce-paragraph"
                   dangerouslySetInnerHTML={{ __html: block.data.text }}
@@ -129,17 +147,28 @@ function BlogDetail() {
               </blockquote>
             );
 
-          case 'image':
+          case 'image': {
+            const caption =
+              block.data.caption ||
+              block.data.file?.caption ||
+              block.data.text ||
+              '';
+
             return (
-              <figure key={index}>
+              <figure key={index} className="my-6">
                 <img
-                  src={block.data.file.url}
-                  alt={block.data.caption}
+                  src={block.data.file?.url}
+                  alt={caption || `Image-${index}`}
                   className="rounded-lg shadow-md"
                 />
-                <figcaption className="image-tool__caption">{block.data.caption}</figcaption>
+                {caption && (
+                  <figcaption className="text-sm text-gray-400 mt-2 italic">
+                    {caption}
+                  </figcaption>
+                )}
               </figure>
             );
+          }
 
           default:
             return null;
@@ -155,50 +184,50 @@ function BlogDetail() {
   if (!blog) return <div className="text-center p-10">Blog post not found.</div>;
 
   return (
-    <div className='pt-10'>
-    <div className="bg-gray-50 min-h-screen">
-      <Toaster position="top-center" />
+    <div className="pt-10">
+      <div className="bg-gray-50 min-h-screen">
+        <Toaster position="top-center" />
 
-      {/* --- Header --- */}
-      <header className="border-b bg-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
-          <Link to="/admin" className="text-black hover:text-gray-900">
-             Back to Home
-          </Link>
-          <Link
-            to={`/edit/${blog._id}`}
-            className="bg-[rgba(144,0,22,0.8)] text-white text-sm rounded-full px-4 py-1.5 hover:bg-gray-300 transition-colors"
-          >
-            Edit Post
-          </Link>
-        </div>
-      </header>
-
-      {/* --- Main Content --- */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {blog.bannerImage && (
-          <div className="mb-8">
-            <img
-              src={`http://localhost:5000${blog.bannerImage}`}
-              alt={blog.title}
-              className="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-lg"
-            />
+        {/* Header */}
+        <header className="border-b bg-white">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex justify-between items-center">
+            <Link to="/admin" className="text-black hover:text-gray-900">
+              Back to Home
+            </Link>
+            <Link
+              to={`/edit/${blog.id}`}
+              className="bg-[rgba(144,0,22,0.8)] text-white text-sm rounded-full px-4 py-1.5 hover:bg-gray-300 transition-colors"
+            >
+              Edit Post
+            </Link>
           </div>
-        )}
+        </header>
 
-        <h1 className="text-4xl md:text-5xl font-bold font-serif text-gray-900 mb-4 break-words">
-          {blog.title}
-        </h1>
+        {/* Main Content */}
+        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          {blog.banner && (
+            <div className="mb-8">
+              <img
+                src={blog.banner_url || `${apiUrl}/storage/${blog.banner}`}
+                alt={blog.title}
+                className="w-full h-auto max-h-[500px] object-cover rounded-lg shadow-lg"
+              />
+            </div>
+          )}
 
-        <div className="flex justify-between items-center mb-8 border-b pb-4">
-          <p className="text-sm text-gray-500">
-            Last updated on {formatDate(blog.updatedAt || blog.createdAt)}
-          </p>
-        </div>
+          <h1 className="text-4xl md:text-5xl font-bold font-serif text-gray-900 mb-4 break-words">
+            {blog.title}
+          </h1>
 
-        <div>{renderContent(blog.content)}</div>
-      </main>
-    </div>
+          <div className="flex justify-between items-center mb-8 border-b pb-4">
+            <p className="text-sm text-gray-500">
+              Last updated on {formatDate(blog.updated_at || blog.created_at)}
+            </p>
+          </div>
+
+          <div>{renderContent(blog.content)}</div>
+        </main>
+      </div>
     </div>
   );
 }

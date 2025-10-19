@@ -10,17 +10,13 @@
 }
 
 
-.highlight-bg::before {
-  content: "";
-  position: absolute;
-  top: -0.7rem;       /* tarik ke atas */
-  bottom: -0.2rem;    /* opsional: tarik sedikit ke bawah */
-  left: -1.6rem;        /* tarik ke kiri */
-  width: calc(100% + 2rem);  /* tambah lebar ke kanan (1rem kiri + 1rem kanan) */
-  background-color: #7f1d1d; /* red-900 */
-  z-index: -1;
-  
-}
+
+
+
+
+
+
+
 
 .ce-header {
   @apply font-sans text-black;

@@ -1,13 +1,16 @@
 // src/components/LogoSlider.jsx
-import React, { useRef } from 'react';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay, Navigation } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/autoplay';
+import React, { useRef, useMemo } from "react";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Autoplay, Navigation } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/autoplay";
 
 const totalSlides = 5; // ganti sesuai jumlah screenshot
-const slides = Array.from({ length: totalSlides }, (_, i) => `/assets/logos/slide-${i}.png`);
+const BASE_SLIDES = Array.from(
+  { length: totalSlides },
+  (_, i) => `/assets/logos/slide-${i}.png`
+);
 
 // Tinggi slide sama dengan versi grid 4x4
 const itemHeight = 250;
@@ -17,6 +20,15 @@ const swiperHeight = itemHeight * 2 + gapY; // = 524px
 const LogoSlider = () => {
   const swiperNavPrevRef = useRef(null);
   const swiperNavNextRef = useRef(null);
+
+  const slides = useMemo(() => {
+    const arr = [...BASE_SLIDES];
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }, []);
 
   return (
     <div className="relative max-w-3xl mx-auto py-10 px-10 bg-transparent">
@@ -34,7 +46,6 @@ const LogoSlider = () => {
       >
         <i className="ri-arrow-right-s-line text-5xl"></i>
       </div>
-
 
       <Swiper
         modules={[Autoplay, Navigation]}
@@ -57,17 +68,17 @@ const LogoSlider = () => {
         }}
         className="group"
       >
-        {slides.map((src, idx) => (
-          <SwiperSlide key={idx}>
+        {slides.map((src) => (
+          <SwiperSlide key={src}>
             {({ isActive }) => (
               <div
                 className={`h-[${swiperHeight}px] flex items-center justify-center transition-transform duration-500 ease-in-out ${
-                  isActive ? 'scale-100' : 'scale-60 opacity-50'
+                  isActive ? "scale-100" : "scale-60 opacity-50"
                 }`}
               >
                 <img
                   src={src}
-                  alt={`slide-${idx}`}
+                  alt={src}
                   className="max-h-full max-w-full object-contain rounded-2xl shadow-lg"
                 />
               </div>
