@@ -84,13 +84,15 @@ const Contact = () => {
       </style>
       <div>
         {/* Section 1 FAQ - Desktop layout preserved */}
-        <div 
+        <div
           className="w-full h-screen text-white bg-cover bg-center"
           style={{ backgroundImage: "url('/assets/bg-page/bg-5-home.png')" }}
         >
           <div className="w-full max-w-[1200px] h-full mx-auto flex items-center justify-center px-4">
-            <div className='my-auto'>
-              <h1 className='text-[48px] font-bold mb-4 text-center'>Frequently Asked Questions</h1>
+            <div className="my-auto">
+              <h1 className="text-[48px] font-bold mb-4 text-center">
+                Frequently Asked Questions
+              </h1>
               <div className="flex flex-col gap-10 w-full mx-auto">
                 {faqs.map((faq, index) => (
                   <div key={index}>
@@ -113,13 +115,13 @@ const Contact = () => {
         </div>
         {/* End Section 1 FAQ */}
       </div>
-       
+
       <div
         style={{
           backgroundImage: "url('/assets/foto-ContactPage/bg-page.png')",
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-          backgroundRepeat: 'no-repeat',
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
         }}
         className="relative max-w-[1440px] lg:max-w-full mx-auto text-white p-4 sm:p-6 lg:p-10 min-h-screen pt-12 sm:pt-16 lg:pt-18 overflow-hidden"
       >
@@ -140,17 +142,19 @@ const Contact = () => {
             className="w-full h-full object-contain"
           />
         </div>
-        
+
         {/* Section 2 Konten utama */}
         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 lg:gap-8">
           {/* Section Kiri: Formulir Kontak */}
           <div className="col-span-1 p-4 w-full">
-            <h1 className="text-base sm:text-lg font-semibold mb-2">Nama Lengkap</h1>
+            <h1 className="text-base sm:text-lg font-semibold mb-2">
+              Nama Lengkap
+            </h1>
             <form className="space-y-4" onSubmit={handleSubmit}>
               <div>
-                <input 
-                  type="text" 
-                  placeholder="Nama lengkap kamu?" 
+                <input
+                  type="text"
+                  placeholder="Nama lengkap kamu?"
                   className="w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white"
                   name="nama_lengkap"
                   value={formData.nama_lengkap}
@@ -160,10 +164,12 @@ const Contact = () => {
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <h1 className="text-base sm:text-lg font-semibold mb-2">Alamat Email</h1>
-                  <input 
-                    type="email" 
-                    placeholder="Alamat email aktif" 
+                  <h1 className="text-base sm:text-lg font-semibold mb-2">
+                    Alamat Email
+                  </h1>
+                  <input
+                    type="email"
+                    placeholder="Alamat email aktif"
                     className="w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white"
                     name="alamat_email"
                     value={formData.alamat_email}
@@ -172,10 +178,12 @@ const Contact = () => {
                   />
                 </div>
                 <div>
-                  <h1 className="text-base sm:text-lg font-semibold mb-2">No. Telp.</h1>
-                  <input 
-                    type="tel" 
-                    placeholder="Nomor telepon aktif" 
+                  <h1 className="text-base sm:text-lg font-semibold mb-2">
+                    No. Telp.
+                  </h1>
+                  <input
+                    type="tel"
+                    placeholder="Nomor telepon aktif"
                     className="w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white"
                     name="no_telp"
                     value={formData.no_telp}
@@ -186,10 +194,12 @@ const Contact = () => {
                 </div>
               </div>
               <div>
-                <h1 className="text-base sm:text-lg font-semibold mb-2">Pesan</h1>
-                <textarea 
-                  rows="4" 
-                  placeholder="Tuliskan pesan kamu disini...." 
+                <h1 className="text-base sm:text-lg font-semibold mb-2">
+                  Pesan
+                </h1>
+                <textarea
+                  rows="4"
+                  placeholder="Tuliskan pesan kamu disini...."
                   className="w-full p-2 rounded-lg bg-opacity-10 border border-white focus:outline-none focus:ring-2 focus:ring-white"
                   name="pesan"
                   value={formData.pesan}
@@ -197,12 +207,12 @@ const Contact = () => {
                   required
                 ></textarea>
               </div>
-              <button 
-                type="submit" 
+              <button
+                type="submit"
                 disabled={isSending}
                 className="bg-red-700 hover:bg-red-800 text-white font-bold py-2 px-6 rounded-lg mt-4 disabled:bg-red-400"
               >
-                {isSending ? 'Mengirim...' : 'Submit'}
+                {isSending ? "Mengirim..." : "Submit"}
               </button>
             </form>
           </div>
@@ -211,9 +221,11 @@ const Contact = () => {
           <div className="flex flex-col space-y-3.5 pt-4 sm:pt-6 lg:pt-7 mx-4 sm:mx-4 lg:mx-18 w-full">
             <div className="flex flex-col">
               <i className="ri-whatsapp-line text-3xl sm:text-4xl"></i>
-              <h2 className="text-base sm:text-lg font-semibold">Live chat with us</h2>
-              <a 
-                href="https://wa.me/+6289670741260" 
+              <h2 className="text-base sm:text-lg font-semibold">
+                Live chat with us
+              </h2>
+              <a
+                href="https://wa.me/+6289518278402"
                 className="bg-[#bd7d71] hover:bg-[#977069] text-white py-1 px-18 sm:px-6 lg:px-19 rounded-full text-sm sm:text-base font-medium mt-4 w-fit"
               >
                 Chat now
@@ -221,16 +233,20 @@ const Contact = () => {
             </div>
             <div className="flex flex-col">
               <i className="ri-mail-line text-3xl sm:text-4xl"></i>
-              <h2 className="text-base sm:text-lg font-semibold">Send us an email</h2>
-              <a 
-                href="#" 
+              <h2 className="text-base sm:text-lg font-semibold">
+                Send us an email
+              </h2>
+              <a
+                href="#"
                 className="bg-[#bd7d71] hover:bg-[#977069] text-white py-1 px-16 sm:px-6 lg:px-19 rounded-full text-sm sm:text-base font-medium mt-4 w-fit"
               >
                 Contact us
               </a>
             </div>
             <div className="flex flex-col">
-              <h2 className="text-xl sm:text-2xl font-semibold">Follow us on :</h2>
+              <h2 className="text-xl sm:text-2xl font-semibold">
+                Follow us on :
+              </h2>
               <div className="space-y-0">
                 <a
                   href="https://www.instagram.com/taggalleryagency"
@@ -250,14 +266,14 @@ const Contact = () => {
                   <i className="ri-youtube-line text-2xl sm:text-3xl"></i>
                   <p className="text-base sm:text-lg">@taggallery5513</p>
                 </a>
-                 <a
-                    href="https://www.tiktok.com/@taggallery"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-3 sm:gap-4 cursor-pointer hover:opacity-80 transition duration-200"
-                  >
-                    <i className="ri-tiktok-line text-2xl sm:text-3xl"></i>
-                    <p className="text-base sm:text-lg">@taggallery</p>
+                <a
+                  href="https://www.tiktok.com/@taggallery_agency"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 sm:gap-4 cursor-pointer hover:opacity-80 transition duration-200"
+                >
+                  <i className="ri-tiktok-line text-2xl sm:text-3xl"></i>
+                  <p className="text-base sm:text-lg">@taggallery</p>
                 </a>
               </div>
             </div>
@@ -265,18 +281,24 @@ const Contact = () => {
 
           {/* Section Kanan: Get in touch */}
           <div className="col-span-1 p-0 flex overflow-hidden items-center w-full z-11 sm:flex-row sm:items-center flex-col mb-10 sm:mb-0 md:pt-20 lg:pt-2">
-            <img 
-              src="/assets/foto-ContactPage/foto-bgCC.jpg" 
+            <img
+              src="/assets/foto-ContactPage/foto-bgCC.jpg"
               className="absolute sm:w-[300px] md:w-[400px] lg:w-[440px] sm:h-[300px] md:h-[300px] lg:h-[380px] w-full h-[200px] object-cover rounded-lg sm:-mr-6 md:mr-88 lg:-mr-11 brightness-60 sm:absolute sm:right-0"
-              alt="background" 
+              alt="background"
               style={{ right: 0 }}
             />
             <div className="relative z-10 text-center sm:text-left  sm:ml-4 md:ml-12  p-4 sm:p-0">
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold">Get in touch</h1>
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold">
+                Get in touch
+              </h1>
               <p className="text-base sm:text-lg mt-2 sm:mt-4">
-                Jangan sungkan untuk <br />menghubungi kami kapan saja.<br />
-                Anda bisa berkonsultasi gratis<br />
-                dengan tim ahli kami yang siap<br />
+                Jangan sungkan untuk <br />
+                menghubungi kami kapan saja.
+                <br />
+                Anda bisa berkonsultasi gratis
+                <br />
+                dengan tim ahli kami yang siap
+                <br />
                 membantu anda
               </p>
             </div>

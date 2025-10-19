@@ -92,7 +92,7 @@ const Home = () => {
             <div className="flex flex-col sm:flex-row gap-2 -mt-2 mb-10 sm:mb-16 md:mb-20 lg:mb-23 relative">
               <button></button>
               <a
-                href="https://wa.me/+6289670741260"
+                href="https://wa.me/+6289518278402"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button1 text-base bg-[#D31313] hover:bg-[#980505] px-4 p-1 rounded-2xl mt-12 w-fit ml-20 sm:ml-0 sm:translate-x-0 lg:translate-x-0"
@@ -259,7 +259,7 @@ const Home = () => {
                 </p>
                 <div className="mt-8">
                   <a
-                    href="https://wa.me/+6289670741260"
+                    href="https://wa.me/+6289518278402  "
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-block bg-[#D31313] hover:bg-[#980505] text-white px-6 p-1 text-base rounded-2xl w-fit transition duration-300 ease-in-out"
